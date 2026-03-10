@@ -26,6 +26,7 @@ pub async fn run(
         .agent(model)
         .preamble(&config.system_prompt)
         .tool(shell_tool)
+        .default_max_turns(20)
         .build();
 
     if config.verbose {
@@ -37,7 +38,19 @@ pub async fn run(
             "Execute the script described in the system prompt. \
              First write a numbered plan. Then execute each step using the available tools.",
         )
-        .await?;
+        .await
+        .map_err(|e| {
+            let msg = e.to_string();
+            if msg.contains("max turn") || msg.contains("MaxTurn") {
+                anyhow::anyhow!(
+                    "Script exceeded the maximum number of steps (20). \
+                     The task may be too complex, or the model may be looping. \
+                     Try simplifying the script or breaking it into smaller scripts."
+                )
+            } else {
+                anyhow::anyhow!(msg)
+            }
+        })?;
 
     if config.verbose {
         eprintln!("[aisha] done.");
