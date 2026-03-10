@@ -26,7 +26,7 @@ It should include:
 - A short example for stdin piping
 - A short example for forwarded script arguments
 - A note that prebuilt binaries are available from GitHub Releases
-- A short note telling users which release asset to choose for Linux, Windows, Intel macOS, and Apple Silicon macOS
+- A short note telling users which release asset to choose for Linux x86_64, Linux ARM64, Windows, Intel macOS, and Apple Silicon macOS
 
 The first example should emphasize actual use instead of `--dry-run`, because the primary user goal is to download the binary and try it.
 
@@ -65,6 +65,7 @@ Behavior:
 
 - Build release binaries for:
   - Linux x86_64
+  - Linux ARM64
   - macOS x86_64
   - macOS Apple Silicon
   - Windows x86_64
