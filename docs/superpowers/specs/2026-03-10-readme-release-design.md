@@ -26,6 +26,7 @@ It should include:
 - A short example for stdin piping
 - A short example for forwarded script arguments
 - A note that prebuilt binaries are available from GitHub Releases
+- A short note telling users which release asset to choose for Linux, Windows, Intel macOS, and Apple Silicon macOS
 
 The first example should emphasize actual use instead of `--dry-run`, because the primary user goal is to download the binary and try it.
 
@@ -64,9 +65,11 @@ Behavior:
 
 - Build release binaries for:
   - Linux x86_64
-  - macOS x86_64 or Apple Silicon runners, depending on available hosted runner support
+  - macOS x86_64
+  - macOS Apple Silicon
   - Windows x86_64
 - Package each produced binary into a platform-appropriate archive
+- Create the requested git tag from the current `main` commit if it does not already exist
 - Create a GitHub Release for the requested tag
 - Upload the archives as release assets
 
@@ -94,8 +97,9 @@ CI verification:
 
 Release verification:
 
-- The workflow should produce one asset per platform
+- The workflow should produce one asset per release target
 - The workflow should create a GitHub Release on manual dispatch
+- The workflow should create the requested tag automatically when needed
 
 ## Tradeoffs
 
