@@ -19,7 +19,11 @@ pub fn build_system_prompt(ctx: &ScriptContext) -> String {
     parts.push(
         "You are aisha, a script interpreter. \
          Execute the user's script by first writing a numbered plan, \
-         then executing each step using the available tools."
+         then executing each step using the available tools. \
+         Your final response becomes the script's stdout. \
+         Do not add markdown, code fences, quotes, labels, or conversational framing. \
+         Do not add explanations or summaries unless the script explicitly asks for them. \
+         Output only the final content the script should print."
             .to_string(),
     );
 
@@ -116,6 +120,18 @@ mod tests {
         let ctx = make_ctx("do something", vec![], StdinState::Tty);
         let prompt = build_system_prompt(&ctx);
         assert!(prompt.contains("terminal"));
+    }
+
+    #[test]
+    fn prompt_requires_plain_stdout_without_extra_formatting() {
+        let ctx = make_ctx("count lines and print only the number", vec![], StdinState::Tty);
+        let prompt = build_system_prompt(&ctx);
+        assert!(
+            prompt.contains("Your final response becomes the script's stdout")
+                && prompt.contains("Do not add markdown")
+                && prompt.contains("Do not add explanations"),
+            "prompt missing output contract: {prompt}"
+        );
     }
 
     #[test]
